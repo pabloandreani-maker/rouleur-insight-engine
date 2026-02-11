@@ -1,0 +1,7 @@
+# Rouleur Insight Engine - Default config
+# Override via environment or development.yaml
+
+scoring:
+  window_days: 30
+  raw_min: 0
+  raw_max: 50

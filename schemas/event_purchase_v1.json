@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "event_purchase",
+  "description": "Event purchase schema v1 (weight 0 in scoring)",
+  "type": "object",
+  "required": ["event_id", "event_name", "event_version", "occurred_at", "user_id", "source", "content_id"],
+  "properties": {
+    "event_id": {"type": "string", "format": "uuid"},
+    "event_name": {"type": "string", "const": "event_purchase"},
+    "event_version": {"type": "integer", "const": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "user_id": {"type": "string", "minLength": 1},
+    "anonymous_id": {"type": ["string", "null"]},
+    "session_id": {"type": ["string", "null"]},
+    "source": {"type": "string", "enum": ["newsletter", "web"]},
+    "content_id": {"type": "string", "minLength": 1},
+    "category": {"type": ["string", "null"], "enum": ["gravel", "pro_racing", "culture", "events", "long_read", "interviews"]},
+    "metadata": {"type": "object", "additionalProperties": true}
+  },
+  "additionalProperties": true
+}

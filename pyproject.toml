@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rouleur-insight-engine"
+version = "0.1.0"
+description = "Behavioral intelligence and engagement scoring for premium media"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "jsonschema>=4.21.0",
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.26.0",
+]
+
+[project.scripts]
+rouleur = "api.main:main"
+
+[tool.setuptools.packages.find]
+include = ["event*", "scoring*", "api*", "schemas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

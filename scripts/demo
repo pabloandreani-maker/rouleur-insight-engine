@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Load demo data and start the app. Use same absolute database path for both.
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+source .venv/bin/activate 2>/dev/null || true
+DB="$ROOT/rouleur.db"
+
+echo "=== Rouleur Insight Engine — Demo Mode ==="
+echo ""
+echo "Database (absolute path): $DB"
+echo ""
+
+echo "1. Removing any existing database..."
+rm -f "$DB"
+echo "   Done."
+echo ""
+
+echo "2. Generating demo data..."
+python scripts/generate_demo_data.py --reset --db "$DB"
+echo ""
+
+echo "2b. Building frontend (Graphisme section)..."
+(cd frontend && npm install --silent 2>/dev/null && npm run build 2>/dev/null) || echo "   (skip if frontend not set up)"
+echo ""
+
+echo "3. Starting server with --reload (Ctrl+C to stop)..."
+echo "   Dashboard: http://localhost:8000/internal/dashboard"
+echo ""
+export DATABASE_URL="$DB"
+exec uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload

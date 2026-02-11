@@ -1,0 +1,83 @@
+/* Rouleur Graphisme – Global styles */
+
+:root {
+  --graphisme-red: #7a1c2e;
+  --graphisme-black: #111;
+  --graphisme-muted: #666;
+  --graphisme-inactive: #999;
+  --graphisme-border: #e5e5e5;
+  --graphisme-bg: #fafafa;
+}
+
+/* Graphisme section */
+.graphisme-section {
+  margin-top: 3.5rem;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 2rem 2rem;
+}
+
+.graphisme-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--graphisme-black);
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--graphisme-red);
+  letter-spacing: 0.02em;
+}
+
+.graphisme-subtitle {
+  font-size: 0.875rem;
+  color: var(--graphisme-muted);
+  margin: 0.5rem 0 1.25rem;
+}
+
+/* Toggle */
+.graphisme-toggle {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+.graphisme-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  color: var(--graphisme-inactive);
+  border-bottom: 2px solid transparent;
+}
+
+.graphisme-toggle-btn.active {
+  color: var(--graphisme-red);
+  border-bottom-color: var(--graphisme-red);
+}
+
+/* Chart container */
+.graphisme-chart-wrap {
+  background: var(--graphisme-bg);
+  padding: 1.5rem;
+  border-radius: 2px;
+  min-height: 280px;
+}
+
+/* Tooltip */
+.graphisme-tooltip {
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--graphisme-border);
+  font-family: Georgia, serif;
+  font-size: 0.875rem;
+}
+
+.graphisme-tooltip-label {
+  color: var(--graphisme-muted);
+  margin-bottom: 0.25rem;
+}

@@ -1,0 +1,5 @@
+# Development overrides
+scoring:
+  window_days: 30
+  raw_min: 0
+  raw_max: 50
